@@ -1,0 +1,82 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Latar belakang foto mobil yang di-blur */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("../img/bg-mobil.jpg") center / cover no-repeat;
+  filter: blur(6px);
+  transform: scale(1.1);   /* menutup tepi putih akibat blur */
+  z-index: -2;
+}
+
+/* Lapisan gelap agar tulisan mudah dibaca */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: -1;
+}
+
+/* Kartu kaca */
+.card {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.card h2 { margin-top: 0; text-align: center; }
+
+label { display: block; margin-top: 14px; font-weight: bold; }
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+}
+
+.aksi { margin-top: 20px; display: flex; align-items: center; gap: 14px; }
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #e63946;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { background: #c1121f; }
+
+.aksi a { color: #fff; }
+
+.pesan {
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(46, 204, 113, 0.35);
+  border: 1px solid rgba(46, 204, 113, 0.8);
+}
